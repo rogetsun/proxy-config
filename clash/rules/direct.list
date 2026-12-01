@@ -6,5 +6,8 @@ PROCESS-NAME,ToDesk.exe
 PROCESS-NAME,ToDesk_Service.exe
 PROCESS-NAME,ToDesk_Session.exe
 
+# ToDesk（Windows 安装目录及其子目录）
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\(?:[^\\]+\\)*ToDesk\\
+
 # ToDesk（macOS 应用包内的主程序和辅助进程）
 PROCESS-PATH-REGEX,(?i)^(/Users/[^/]+)?/Applications/ToDesk\.app/
