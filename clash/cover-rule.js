@@ -10,8 +10,9 @@
 const RULE_BASE_URL =
   "https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules";
 
-// 按出口策略拆分的远程规则集映射（新增端口规则时在此处追加即可，注意目标 .list 文件至少包含一条有效规则）
+// 按出口策略拆分的远程规则集映射（每个 .list 至少包含一条有效规则）
 const REMOTE_RULE_SETS = [
+  { name: "custom-direct", file: "direct.list", target: "DIRECT" },
   { name: "custom-local-7890", file: "local-7890.list", target: "Local-7890" },
   { name: "custom-local-9999", file: "local-9999.list", target: "Local-9999" },
   { name: "custom-local-20122", file: "local-20122.list", target: "Local-20122" },

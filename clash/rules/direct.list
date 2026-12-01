@@ -1,0 +1,10 @@
+# 直连进程规则（Mihomo classical + format: text）
+# 仅填写匹配规则，出口策略由 cover-rule.js 统一指定为 DIRECT
+
+# ToDesk（Windows 主程序、后台服务和会话进程）
+PROCESS-NAME,ToDesk.exe
+PROCESS-NAME,ToDesk_Service.exe
+PROCESS-NAME,ToDesk_Session.exe
+
+# ToDesk（macOS 应用包内的主程序和辅助进程）
+PROCESS-PATH-REGEX,(?i)^(/Users/[^/]+)?/Applications/ToDesk\.app/
