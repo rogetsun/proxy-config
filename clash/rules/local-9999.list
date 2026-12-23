@@ -5,7 +5,20 @@
 DOMAIN,placeholder-local-8899.invalid
 
 # ================= Windows =================
+# Chrome Dev 安装目录及其子目录下的所有进程
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\.*\\Google\\Chrome Dev\\Application\\.*
+# Antigravity 安装目录及其子目录下的所有进程
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\.*\\Antigravity\\.*
+# ChatGPT / OpenAI Codex（覆盖 Store 应用包 OpenAI.Codex_* 及独立安装/CLI 目录）
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\.*\\OpenAI(?:\.Codex_|\\).*
 
 # ================= macOS =================
 # macOS 多子进程应用示例（如 Trae 由 Electron / Helper 发包，用路径匹配最稳）
 # PROCESS-PATH-REGEX,.*/Trae\.app/.*
+# Chrome Dev 安装包及其子进程（兼容 /Applications 和 ~/Applications）
+PROCESS-PATH-REGEX,^(/Users/[^/]+)?/Applications/Google Chrome Dev\.app/.*
+# Antigravity 安装包及其子进程（兼容 /Applications 和 ~/Applications）
+PROCESS-PATH-REGEX,^(/Users/[^/]+)?/Applications/Antigravity\.app/.*
+# OpenAI Codex / ChatGPT 安装包及其子进程（兼容 /Applications 和 ~/Applications）
+PROCESS-PATH-REGEX,^(/Users/[^/]+)?/Applications/Codex\.app/.*
+PROCESS-PATH-REGEX,^(/Users/[^/]+)?/Applications/ChatGPT\.app/.*
