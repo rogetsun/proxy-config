@@ -5,6 +5,10 @@
 DOMAIN,placeholder-local-8899.invalid
 
 # ================= Windows =================
+# Chrome Canary 安装目录及其子目录下的所有进程
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\.*\\Google\\Chrome SxS\\Application\\.*
 
 
 # ================= macOS =================
+# Chrome Canary 安装包及其子进程（不区分安装目录）
+PROCESS-PATH-REGEX,.*/Google Chrome Canary\.app/.*
