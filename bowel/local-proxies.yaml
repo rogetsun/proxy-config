@@ -1,0 +1,27 @@
+# 本机 SOCKS5 代理节点（与 clash/cover-rule.js 保持一致）
+proxies:
+  - name: Local-7890
+    type: socks5
+    server: 127.0.0.1
+    port: 7890
+    udp: true
+  - name: Local-7897
+    type: socks5
+    server: 127.0.0.1
+    port: 7897
+    udp: true
+  - name: Local-8899
+    type: socks5
+    server: 127.0.0.1
+    port: 8899
+    udp: true
+  - name: Local-9999
+    type: socks5
+    server: 127.0.0.1
+    port: 9999
+    udp: true
+  - name: Local-20122
+    type: socks5
+    server: 127.0.0.1
+    port: 20122
+    udp: true
