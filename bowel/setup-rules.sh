@@ -68,10 +68,31 @@ BOWEL="$(find_bowel)"
 route_exists() {
   local json="$1"
   local name="$2"
-  grep -Fq "\"id\": \"${name}\"" <<<"${json}" \
-    || grep -Fq "\"id\":\"${name}\"" <<<"${json}" \
-    || grep -Fq "\"name\": \"${name}\"" <<<"${json}" \
-    || grep -Fq "\"name\":\"${name}\"" <<<"${json}"
+  awk -v target="${name}" '
+    function json_val(line,   s) {
+      s = line
+      sub(/^[^:]*:[[:space:]]*/, "", s)
+      sub(/,[[:space:]]*$/, "", s)
+      gsub(/^"|"$/, "", s)
+      return s
+    }
+    function count_char(str, ch,   tmp) {
+      tmp = str
+      return gsub(ch, ch, tmp)
+    }
+    {
+      opens = count_char($0, "{")
+      closes = count_char($0, "}")
+      if (depth == 2) {
+        if (($0 ~ /"id"[[:space:]]*:/ || $0 ~ /"name"[[:space:]]*:/) && json_val($0) == target) {
+          found = 1
+          exit 0
+        }
+      }
+      depth += opens - closes
+    }
+    END { exit (found ? 0 : 1) }
+  ' <<<"${json}"
 }
 
 add_rule() {
