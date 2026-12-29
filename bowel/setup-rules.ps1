@@ -30,6 +30,7 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $ProcessGroups = @("进程直连", "Local-7890", "Local-9999", "Local-20122", "Local-8899")
 $LocalRuleBaseUrl = "https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules"
 $LocalRuleSets = @(
+    @{ Group = "进程直连";    File = "direct.list" },
     @{ Group = "Local-7890";  File = "local-7890.list" },
     @{ Group = "Local-9999";  File = "local-9999.list" },
     @{ Group = "Local-20122"; File = "local-20122.list" },
@@ -320,7 +321,7 @@ function Apply-ProcessRules {
     Invoke-Bowel @("route", "move", "Local-20122", "--after", "Local-9999")
     Invoke-Bowel @("route", "move", "Local-8899", "--after", "Local-20122")
 
-    # 3. 配置进程直连分组（防 TUN 死循环核心进程 + ToDesk）
+    # 3. 配置进程直连分组（仅保留防 TUN 死循环核心进程，其余直连应用由 direct.list 规则集维护）
     Write-Host "[设为直连] 进程直连"
     Invoke-Bowel @("route", "direct", "进程直连", "on")
 
@@ -331,10 +332,7 @@ function Apply-ProcessRules {
         "sing-box.exe",
         "verge-mihomo.exe",
         "mihomo.exe",
-        "FlClashCore.exe",
-        "ToDesk.exe",
-        "ToDesk_Service.exe",
-        "ToDesk_Session.exe"
+        "FlClashCore.exe"
     )
     foreach ($proc in $directApps) {
         $key = "app|$($proc.ToLowerInvariant())|进程直连"

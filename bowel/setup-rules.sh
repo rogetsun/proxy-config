@@ -351,18 +351,12 @@ apply_process_rules() {
   echo "[设为直连] 进程直连"
   "${BOWEL}" route direct 进程直连 on
 
+  # 仅保留防 TUN 死循环核心进程，其余直连应用由 direct.list 规则集维护
   local proc
   for proc in "xray" "sing-box" "verge-mihomo" "mihomo" "FlClashCore"; do
     echo "[添加应用规则] ${proc} -> 进程直连"
     "${BOWEL}" rules add "${proc}" 进程直连 --kind app
   done
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    echo "[添加应用规则] ToDesk.app -> 进程直连"
-    "${BOWEL}" rules add "ToDesk.app" 进程直连 --kind app
-  else
-    echo "[添加应用规则] ToDesk -> 进程直连"
-    "${BOWEL}" rules add "ToDesk" 进程直连 --kind app
-  fi
 
   # 不写死 Local-* 分组出口，仅在自动测速范围中排除本机端口 Provider
   if [[ -n "${local_provider_id}" ]]; then
@@ -382,6 +376,7 @@ apply_process_rules() {
   echo
   echo "本机端口与进程分流分组配置完成。"
   echo "请在 Bowel 界面对应分组中点击「导入规则集」并粘贴以下链接（复用 clash/rules）："
+  echo "  - 进程直连    : ${LOCAL_RULE_BASE_URL}/direct.list"
   echo "  - Local-7890  : ${LOCAL_RULE_BASE_URL}/local-7890.list"
   echo "  - Local-9999  : ${LOCAL_RULE_BASE_URL}/local-9999.list"
   echo "  - Local-20122 : ${LOCAL_RULE_BASE_URL}/local-20122.list"

@@ -6,11 +6,11 @@
 
 | 分组 | 规则集链接 | 说明 |
 | --- | --- | --- |
+| `进程直连` | `https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules/direct.list` | ToDesk / StarDesk 等直连应用进程（Windows / macOS） |
 | `Local-7890` | `https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules/local-7890.list` | 预留 |
 | `Local-9999` | `https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules/local-9999.list` | Chrome Dev / Antigravity / OpenAI Codex 等 |
 | `Local-20122` | `https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules/local-20122.list` | 预留 |
 | `Local-8899` | `https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules/local-8899.list` | Chrome Canary |
-| `进程直连`（可选） | `https://raw.githubusercontent.com/rogetsun/proxy-config/main/clash/rules/direct.list` | ToDesk 路径正则（脚本已添加应用名规则） |
 
 ## 使用备忘
 

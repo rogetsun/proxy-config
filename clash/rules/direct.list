@@ -1,13 +1,17 @@
 # 直连进程规则（Mihomo classical + format: text）
-# 仅填写匹配规则，出口策略由 cover-rule.js 统一指定为 DIRECT
+# 仅填写匹配规则，不要在行尾加策略名（出口策略由 cover-rule.js / Bowel 路由组统一指定）
 
-# ToDesk（Windows 主程序、后台服务和会话进程）
-PROCESS-NAME,ToDesk.exe
-PROCESS-NAME,ToDesk_Service.exe
-PROCESS-NAME,ToDesk_Session.exe
+# 占位规则（.invalid 为 RFC 保留无效域名，防止空规则集解析报错且不会误命中真实流量）
+DOMAIN,placeholder-direct.invalid
 
-# ToDesk（Windows 安装目录及其子目录）
-PROCESS-PATH-REGEX,(?i)^[a-z]:\\(?:[^\\]+\\)*ToDesk\\
+# ================= Windows =================
+# ToDesk 安装目录及其子目录下的所有进程
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\.*\\ToDesk\\.*
+# StarDesk 安装目录及其子目录下的所有进程
+PROCESS-PATH-REGEX,(?i)^[a-z]:\\.*\\StarDesk\\.*
 
-# ToDesk（macOS 应用包内的主程序和辅助进程）
-PROCESS-PATH-REGEX,(?i)^(/Users/[^/]+)?/Applications/ToDesk\.app/
+# ================= macOS =================
+# ToDesk 安装包及其子进程（兼容 /Applications 和 ~/Applications）
+PROCESS-PATH-REGEX,(?i)^(/Users/[^/]+)?/Applications/ToDesk\.app/.*
+# StarDesk 安装包及其子进程（兼容 /Applications 和 ~/Applications）
+PROCESS-PATH-REGEX,(?i)^(/Users/[^/]+)?/Applications/StarDesk\.app/.*
