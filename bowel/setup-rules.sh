@@ -306,7 +306,7 @@ apply_base_rules() {
   add_rule "geosite:google-gemini"    "Google"
   add_rule "geosite:youtube"          "Google"
   add_rule "geosite:google"           "Google"
-  add_rule "geosite:category-ai-!cn"  "ai"
+  # ai 内置已包含主流 AI 服务，不额外加 geosite:category-ai-!cn（避免误收 kiro.dev 等）
   # media 内置已包含 geo:youtube / geo:netflix 等流媒体服务，无需重复添加
   add_rule "geosite:github"           "dev"
   add_rule "geosite:telegram"         "Telegram"
